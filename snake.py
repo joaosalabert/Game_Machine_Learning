@@ -1,4 +1,4 @@
-import pygame as pg, numpy as np
+import pygame as pg
 from random import randint
 
 WIDTH, HEIGHT, SIZE = 600, 600, 20
@@ -10,9 +10,10 @@ running = True
 spaces = ((WIDTH//SIZE))-1
 x, y = randint(0, spaces)*SIZE, randint(0, spaces)*SIZE
 dx, dy = SIZE, 0
-cx, cy = randint(0, spaces)*SIZE, randint(0, spaces)*SIZE
-while (cx != x) and (cy != y):
-    cx, cy = randint(0, spaces)*SIZE, randint(0, spaces)*SIZE
+fx, fy = randint(0, spaces)*SIZE, randint(0, spaces)*SIZE
+points = 0
+while (fx == x) and (fy == y):
+    fx, fy = randint(0, spaces)*SIZE, randint(0, spaces)*SIZE
 while running:
     for event in pg.event.get():
         if event.type == pg.QUIT:
@@ -34,9 +35,15 @@ while running:
     y += dy
     if (x > 580) or (x < 0) or (y > 580) or (y < 0):
         running = False
+    if (fx == x) and (fy == y):
+        points += 1
+        fx, fy = randint(0, spaces)*SIZE, randint(0, spaces)*SIZE
+        while (fx == x) and (fy == y):
+            fx, fy = randint(0, spaces)*SIZE, randint(0, spaces)*SIZE
     frame.fill((0, 0, 0))
     pg.draw.rect(frame, (0, 200, 0), (x, y, SIZE, SIZE))
+    pg.draw.rect(frame, (200, 0, 0), (fx, fy, SIZE, SIZE))
     pg.display.flip()
-    clock.tick(10)
+    clock.tick(5)
 
 pg.quit()
