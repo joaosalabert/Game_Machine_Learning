@@ -1,6 +1,9 @@
 # Snake AI with Q-Learning
 A Snake game made with pygame and an AI that learns to play it by itself. Nobody tells the snake how to reach the food: it learns by trial and error, using Q-learning.
+
+
 <img width="400" height="400" alt="snake_demo" src="https://github.com/user-attachments/assets/7f87dab7-9b08-48e4-bf9c-e804d5aec984" />
+
 
 ## How it works
 At each move, the agent looks at the game, chooses an action and receives a reward. It keeps a table (Q-table) with a grade for each action in each situation, and updates these grades after every move.
